@@ -1,0 +1,29 @@
+# Local signing material and credentials
+/Resources/signing/
+*.pem
+*.p12
+*.pfx
+*.key
+*.cer
+*.crt
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.command
+.env
+.env.*
+
+# Generated products and machine-local state
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+._*
+/build/
+*.dmg
+*.app/
+*.dSYM/
+__pycache__/
+*.pyc
