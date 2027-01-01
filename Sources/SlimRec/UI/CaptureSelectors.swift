@@ -1,6 +1,6 @@
 //
 //  CaptureSelectors.swift
-//  PrismRec
+//  SlimRec
 //
 //  High-speed Screen, Window, App, and Area selectors using macOS 14+ SCScreenshotManager
 //  with parallel TaskGroup thumbnail capture (replaces slow multi-SCStream spawning!)
@@ -36,12 +36,12 @@ private struct SelectorEmptyGuideView: View {
                             NSWorkspace.shared.open(url)
                         }
                     }
-                    .prismGlassButton(prominent: true)
+                    .slimGlassButton(prominent: true)
                 }
                 Button("Refresh".local) {
                     onRefresh()
                 }
-                .prismGlassButton()
+                .slimGlassButton()
             }
         }
         .frame(maxWidth: .infinity, minHeight: 360)
@@ -724,7 +724,7 @@ struct AreaSelector: View {
             .keyboardShortcut(.cancelAction)
         }
         .frame(width: 820, height: 92)
-        .prismGlass(in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .slimGlass(in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .shadow(color: .black.opacity(0.24), radius: 12, y: 4)
         .background(WindowAccessor(onWindowOpen: { nsWindow = $0 }, onWindowClose: {
             let closingWindowScreen = nsWindow?.screen?.localizedName

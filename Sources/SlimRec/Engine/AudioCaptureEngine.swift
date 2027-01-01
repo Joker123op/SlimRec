@@ -1,6 +1,6 @@
 //
 //  AudioCaptureEngine.swift
-//  PrismRec
+//  SlimRec
 //
 //  Microphone capture and host-clock audio routing.
 
@@ -84,7 +84,7 @@ final class AudioMonitorState: ObservableObject {
 final class AudioCaptureEngine: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
     static let shared = AudioCaptureEngine()
 
-    private let captureQueue = DispatchQueue(label: "com.prismrec.audioCaptureEngine", qos: .userInteractive)
+    private let captureQueue = DispatchQueue(label: "io.github.joker123op.slimrec.audioCaptureEngine", qos: .userInteractive)
     private var captureSession: AVCaptureSession?
     private var currentDeviceID: String = ""
     // These two properties are accessed only on writerQueue.

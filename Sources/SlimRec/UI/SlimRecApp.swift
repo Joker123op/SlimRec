@@ -1,8 +1,8 @@
 //
-//  PrismRecApp.swift
-//  PrismRec
+//  SlimRecApp.swift
+//  SlimRec
 //
-//  Main entry point & AppDelegate for PrismRec (macOS 14–27)
+//  Main entry point & AppDelegate for SlimRec (macOS 14–27)
 //
 
 import AppKit
@@ -28,10 +28,10 @@ let controlPanel = NSPanel(contentRect: NSRect(origin: .zero, size: FloatingReco
 let countdownPanel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 120, height: 120), styleMask: [.fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
 let previewWindow = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 268, height: 162), styleMask: [.fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
 
-#if !PRISMREC_TEST
+#if !SLIMREC_TEST
 @main
 #endif
-struct PrismRecApp: App {
+struct SlimRecApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
@@ -116,7 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCSt
             if running.count > 1 {
                 DispatchQueue.main.async {
                     let btn = createAlert(
-                        title: "PrismRec is Running",
+                        title: "SlimRec is Running",
                         message: "Please do not run multiple instances!",
                         button1: "Quit"
                     ).runModal()
@@ -248,7 +248,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCSt
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if SCContext.stream == nil && SCContext.streamType == nil {
-            let visibleMain = NSApp.windows.filter { $0.title == "PrismRec" && $0.isVisible }
+            let visibleMain = NSApp.windows.filter { $0.title == SlimRecMeta.appName && $0.isVisible }
             if visibleMain.isEmpty {
                 let extraWidth: CGFloat = (!showOnDock && !showMenubar) ? 120 : 0
                 let width: CGFloat = 928 + extraWidth
@@ -259,7 +259,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCSt
                     defer: false
                 )
                 mainPanel.contentView = NSHostingView(rootView: ContentView())
-                mainPanel.title = "PrismRec"
+                mainPanel.title = SlimRecMeta.appName
                 mainPanel.isOpaque = false
                 mainPanel.level = .floating
                 mainPanel.isRestorable = false
@@ -297,7 +297,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCSt
             backing: .buffered,
             defer: false
         )
-        window.title = "PrismRec Settings".local
+        window.title = "SlimRec Settings".local
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -541,13 +541,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, SCStreamDelegate, SCSt
 // MARK: - Window Helpers
 
 func closeMainWindow() {
-    for w in NSApp.windows where w.title == "PrismRec" {
+    for w in NSApp.windows where w.title == SlimRecMeta.appName {
         w.close()
     }
 }
 
 func closeAllWindow(except: String = "") {
-    for w in NSApp.windows where w.title != "Item-0" && !w.title.isEmpty && w.title != "PrismRec Settings".local {
+    for w in NSApp.windows where w.title != "Item-0" && !w.title.isEmpty && w.title != "SlimRec Settings".local {
         if !except.isEmpty && w.title.contains(except) { continue }
         w.close()
     }

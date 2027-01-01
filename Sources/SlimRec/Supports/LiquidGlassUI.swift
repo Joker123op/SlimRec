@@ -1,6 +1,6 @@
 //
 //  LiquidGlassUI.swift
-//  PrismRec
+//  SlimRec
 //
 //  Native macOS 26/27 Liquid Glass UI primitives (.glassEffect, GlassEffectContainer,
 //  .buttonStyle(.glass) / .glassProminent, NSGlassEffectView) with graceful material
@@ -12,7 +12,7 @@ import SwiftUI
 
 // MARK: - View Modifiers for Native Liquid Glass
 
-struct PrismGlassSurfaceModifier<S: Shape>: ViewModifier {
+struct SlimGlassSurfaceModifier<S: Shape>: ViewModifier {
     let shape: S
     let interactive: Bool
     let tint: Color?
@@ -44,16 +44,16 @@ struct PrismGlassSurfaceModifier<S: Shape>: ViewModifier {
 }
 
 extension View {
-    func prismGlass<S: Shape>(
+    func slimGlass<S: Shape>(
         in shape: S = RoundedRectangle(cornerRadius: 14, style: .continuous),
         tint: Color? = nil,
         interactive: Bool = false
     ) -> some View {
-        modifier(PrismGlassSurfaceModifier(shape: shape, interactive: interactive, tint: tint))
+        modifier(SlimGlassSurfaceModifier(shape: shape, interactive: interactive, tint: tint))
     }
 
     @ViewBuilder
-    func prismGlassButton(prominent: Bool = false) -> some View {
+    func slimGlassButton(prominent: Bool = false) -> some View {
         if #available(macOS 26.0, *) {
             if prominent {
                 self.buttonStyle(.glassProminent)
@@ -70,7 +70,7 @@ extension View {
     }
 }
 
-struct PrismGlassContainer<Content: View>: View {
+struct SlimGlassContainer<Content: View>: View {
     let spacing: CGFloat?
     @ViewBuilder let content: () -> Content
 

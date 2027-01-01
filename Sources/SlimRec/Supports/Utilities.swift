@@ -1,6 +1,6 @@
 //
 //  Utilities.swift
-//  PrismRec
+//  SlimRec
 //
 //  Shared GPU CIContext, O(1) RingBuffer, SleepPreventer, WindowAccessor, Alerts & Notifications
 //
@@ -200,7 +200,7 @@ func showAlertOnMain(
     createAlert(level: level, title: title, message: message, button1: button1, button2: button2).runModal()
 }
 
-func showNotification(title: String, body: String, id: String = "prismrec.\(UUID().uuidString)") {
+func showNotification(title: String, body: String, id: String = "slimrec.\(UUID().uuidString)") {
     guard Bundle.main.bundleURL.pathExtension == "app" else {
         print("[Notification] \(title): \(body)")
         return
@@ -224,10 +224,10 @@ extension Bundle {
     var appName: String {
         (object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
             ?? (object(forInfoDictionaryKey: "CFBundleName") as? String)
-            ?? "PrismRec"
+            ?? SlimRecMeta.appName
     }
     var appVersion: String {
-        (infoDictionary?["CFBundleShortVersionString"] as? String) ?? PrismRecMeta.version
+        (infoDictionary?["CFBundleShortVersionString"] as? String) ?? SlimRecMeta.version
     }
     var fileName: String { bundleURL.lastPathComponent }
 }
@@ -297,9 +297,9 @@ extension UserDefaults {
 }
 
 extension Color {
-    static let prismPurple = Color(red: 0.45, green: 0.30, blue: 0.88)
-    static let prismGreen = Color(red: 0.16, green: 0.72, blue: 0.45)
-    static let prismBlue = Color(red: 0.15, green: 0.52, blue: 0.96)
-    static let prismRed = Color(red: 0.92, green: 0.24, blue: 0.28)
-    static let prismRedDark = Color(red: 0.72, green: 0.16, blue: 0.20)
+    static let slimAccent = Color.black
+    static let slimGreen = Color(red: 0.16, green: 0.72, blue: 0.45)
+    static let slimBlue = Color(red: 0.15, green: 0.52, blue: 0.96)
+    static let slimRed = Color(red: 0.92, green: 0.24, blue: 0.28)
+    static let slimRedDark = Color(red: 0.72, green: 0.16, blue: 0.20)
 }

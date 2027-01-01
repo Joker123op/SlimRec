@@ -1,6 +1,6 @@
 //
 //  SCContext.swift
-//  PrismRec
+//  SlimRec
 //
 //  ScreenCaptureKit discovery, output management and recording lifecycle
 //
@@ -28,9 +28,9 @@ final class SCContext {
     static var saveFrame: Bool = false
 
     // Synchronized recording state (guarded by writerQueue)
-    static let writerQueue = DispatchQueue(label: "com.prismrec.writerQueue", qos: .userInteractive)
-    static let videoSampleQueue = DispatchQueue(label: "com.prismrec.videoQueue", qos: .userInteractive)
-    static let audioSampleQueue = DispatchQueue(label: "com.prismrec.audioQueue", qos: .userInteractive)
+    static let writerQueue = DispatchQueue(label: "io.github.joker123op.slimrec.writerQueue", qos: .userInteractive)
+    static let videoSampleQueue = DispatchQueue(label: "io.github.joker123op.slimrec.videoQueue", qos: .userInteractive)
+    static let audioSampleQueue = DispatchQueue(label: "io.github.joker123op.slimrec.audioQueue", qos: .userInteractive)
 
     static var isPaused: Bool = false
     static var isResume: Bool = false
@@ -371,7 +371,7 @@ final class SCContext {
         await MainActor.run {
             let alert = createAlert(
                 title: "Permission Required",
-                message: "PrismRec needs permission to record your microphone.",
+                message: "SlimRec needs permission to record your microphone.",
                 button1: "Open Settings",
                 button2: "Cancel"
             )
@@ -386,7 +386,7 @@ final class SCContext {
         DispatchQueue.main.async {
             let alert = createAlert(
                 title: "Permission Required",
-                message: "PrismRec needs screen recording permissions, even if you only intend on recording audio.",
+                message: "SlimRec needs screen recording permissions, even if you only intend on recording audio.",
                 button1: "Open Settings",
                 button2: "Cancel"
             )
@@ -405,7 +405,7 @@ final class SCContext {
             DispatchQueue.main.async {
                 let alert = createAlert(
                     title: "Permission Required",
-                    message: "PrismRec needs camera permission to record your camera or mobile device.",
+                    message: "SlimRec needs camera permission to record your camera or mobile device.",
                     button1: "Open Settings",
                     button2: "Cancel"
                 )

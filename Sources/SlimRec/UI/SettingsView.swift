@@ -1,6 +1,6 @@
 //
 //  SettingsView.swift
-//  PrismRec
+//  SlimRec
 //
 //  Scheme 5C Studio Workbench Settings UI:
 //  - Clean fixed 176pt sidebar (zero toolbar collapse-button clutter, SF Symbols only)
@@ -213,11 +213,24 @@ struct SettingsView: View {
                     .buttonStyle(.plain)
                 }
                 Spacer()
-                Text("PrismRec v\(Bundle.main.appVersion)")
-                    .font(.system(size: 10.5, design: .monospaced))
-                    .foregroundStyle(.tertiary)
-                    .padding(.horizontal, 10)
-                    .padding(.bottom, 6)
+                HStack(spacing: 7) {
+                    if let icon = Bundle.main.image(forResource: "AppIcon") {
+                        Image(nsImage: icon)
+                            .resizable()
+                            .interpolation(.high)
+                            .frame(width: 36, height: 36)
+                            .accessibilityHidden(true)
+                    }
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(SlimRecMeta.appName)
+                            .font(.system(size: 13, weight: .semibold))
+                        Text("v\(Bundle.main.appVersion)")
+                            .font(.system(size: 11, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.horizontal, 6)
+                .padding(.bottom, 6)
             }
             .padding(.horizontal, 10)
             .padding(.top, 42)
@@ -786,7 +799,7 @@ struct RecorderSettingsTab: View {
                 SettingsToggleRow(title: "Prevent Mac from sleeping while recording".local, isOn: $preventSleep)
                 SettingsToggleRow(title: "Show floating preview after recording".local, isOn: $showPreview)
                 SettingsToggleRow(title: "Open video trimmer after recording".local, isOn: $trimAfterRecord)
-                SettingsToggleRow(title: "Exclude PrismRec itself".local, isOn: $hideSelf)
+                SettingsToggleRow(title: "Exclude SlimRec itself".local, isOn: $hideSelf)
                 SettingsToggleRow(title: "Include Menu Bar in Recording".local, isOn: $includeMenuBar)
                 SettingsToggleRow(title: "Hide Control Center Icons".local, isOn: $hideCCenter)
                 SettingsToggleRow(title: "Exclude Files on Desktop".local, showDivider: false, isOn: $hideDesktopFiles)
@@ -862,7 +875,7 @@ struct AudioOutputSettingsTab: View {
                             saveDirectory = path
                         }
                     }
-                    .prismGlassButton()
+                    .slimGlassButton()
                 }
             }
         }
@@ -928,7 +941,7 @@ struct BlocklistSettingsTab: View {
                     } label: {
                         Label("Add Application…".local, systemImage: "plus")
                     }
-                    .prismGlassButton()
+                    .slimGlassButton()
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
@@ -968,11 +981,11 @@ struct GeneralSettingsTab: View {
         VStack(alignment: .leading, spacing: 18) {
             SettingsSection(
                 title: "Startup & Appearance".local,
-                footer: "At least one of Dock or Menu Bar icon is always kept visible so PrismRec never becomes unreachable.".local
+                footer: "At least one of Dock or Menu Bar icon is always kept visible so SlimRec never becomes unreachable.".local
             ) {
                 SettingsToggleRow(title: "Launch at Login".local, isOn: $launchAtLogin)
-                SettingsToggleRow(title: "Show PrismRec on Dock".local, isOn: $showOnDock)
-                SettingsToggleRow(title: "Show PrismRec on Menu Bar".local, showDivider: false, isOn: $showMenubar)
+                SettingsToggleRow(title: "Show SlimRec on Dock".local, isOn: $showOnDock)
+                SettingsToggleRow(title: "Show SlimRec on Menu Bar".local, showDivider: false, isOn: $showMenubar)
             }
 
             SettingsSection(title: "Permissions & Update Signature".local) {
@@ -1001,14 +1014,14 @@ struct GeneralSettingsTab: View {
                             NSWorkspace.shared.open(url)
                         }
                     }
-                    .prismGlassButton()
+                    .slimGlassButton()
                 }
             }
 
-            SettingsSection(title: "About PrismRec".local) {
+            SettingsSection(title: "About SlimRec".local) {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("PrismRec v\(Bundle.main.appVersion)")
+                        Text("SlimRec v\(Bundle.main.appVersion)")
                             .font(.system(size: 14, weight: .semibold))
                         Spacer()
                         Text(OSVersion.displayString)
@@ -1019,12 +1032,12 @@ struct GeneralSettingsTab: View {
                             .background(Capsule().fill(Color.primary.opacity(0.06)))
                     }
                     HStack(spacing: 14) {
-                        Link("GitHub", destination: URL(string: "https://github.com/Joker123op/PrismRec")!)
+                        Link("GitHub", destination: URL(string: "https://github.com/Joker123op/SlimRec")!)
                         Link("QuickRecorder", destination: URL(string: "https://github.com/lihaoyun6/QuickRecorder")!)
-                        Link("GNU AGPL v3", destination: URL(string: "https://github.com/Joker123op/PrismRec/blob/main/LICENSE")!)
+                        Link("GNU AGPL v3", destination: URL(string: "https://github.com/Joker123op/SlimRec/blob/main/LICENSE")!)
                     }
                     .font(.system(size: 12))
-                    Text("PrismRec About Description".local)
+                    Text("SlimRec About Description".local)
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)

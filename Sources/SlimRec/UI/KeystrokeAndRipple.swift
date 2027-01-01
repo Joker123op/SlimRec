@@ -1,6 +1,6 @@
 //
 //  KeystrokeAndRipple.swift
-//  PrismRec
+//  SlimRec
 //
 //  Feature 1: Liquid Glass Keystroke Overlay (Shortcuts-Only default + All-Keys mode)
 //  Feature 3: CoreAnimation GPU Cursor Click Ripple (Zero-allocation per mouse event)
@@ -179,7 +179,7 @@ struct KeystrokeOverlayView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .prismGlass(in: Capsule())
+                .slimGlass(in: Capsule())
                 .shadow(color: .black.opacity(0.22), radius: 12, y: 4)
                 .id(state.triggerID)
                 .transition(.scale(scale: 0.9).combined(with: .opacity))

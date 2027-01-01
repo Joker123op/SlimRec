@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Headless regression checks for PrismRec on Apple Silicon. Never launch the app."""
+"""Headless regression checks for SlimRec on Apple Silicon. Never launch the app."""
 import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 here = Path(__file__).resolve().parent
 cli = argparse.ArgumentParser()
-cli.add_argument('project', type=Path, nargs='?', default=here.parents[1], help='PrismRec source folder')
+cli.add_argument('project', type=Path, nargs='?', default=here.parents[1], help='SlimRec source folder')
 cli.add_argument('--artifacts', type=Path, help='new subdirectory for the temporary build and synthetic samples')
 cli.add_argument('--build-only', action='store_true')
 args = cli.parse_args()
-src = args.project.resolve() / 'Sources/PrismRec'
+src = args.project.resolve() / 'Sources/SlimRec'
 if not (src / 'Engine/RecordEngine.swift').is_file():
-    raise SystemExit('Expected Sources/PrismRec/Engine/RecordEngine.swift')
+    raise SystemExit('Expected Sources/SlimRec/Engine/RecordEngine.swift')
 if args.artifacts:
     dest = args.artifacts.resolve()
     if args.project.resolve() in (dest, *dest.parents):
         raise SystemExit("Use a fresh artifacts directory outside the source tree")
     dest.mkdir(parents=True, exist_ok=False)
 else:
-    temporary = tempfile.TemporaryDirectory(prefix='PrismRecTests-')
+    temporary = tempfile.TemporaryDirectory(prefix='SlimRecTests-')
     dest = Path(temporary.name)
 print('Artifacts:',dest,flush=True)
 sources = src
@@ -25,8 +25,8 @@ sdk = Path(subprocess.check_output(['bash', str(args.project.resolve()/'Scripts/
 exe = dest/'Review'
 cmd = ['swiftc','-swift-version','5','-j','4','-parse-as-library','-Onone','-sdk',str(sdk),
        '-target','arm64-apple-macosx14.0','-module-cache-path',str(Path(os.getenv('CLANG_MODULE_CACHE_PATH',str(dest/'cache'))).resolve())]
-cmd += ['-D', 'PRISMREC_TEST']
-cmd += [str(f) for f in sorted(sources.rglob('*.swift'))]+[str(f) for f in sorted(here.glob('*.swift'))] + [str(here.parent/'PrismRecTests'/'PolicyTests.swift')]+['-o',str(exe)]
+cmd += ['-D', 'SLIMREC_TEST']
+cmd += [str(f) for f in sorted(sources.rglob('*.swift'))]+[str(f) for f in sorted(here.glob('*.swift'))] + [str(here.parent/'SlimRecTests'/'PolicyTests.swift')]+['-o',str(exe)]
 subprocess.run(cmd,check=True,cwd=dest)
 if args.build_only:
     sys.exit(0)

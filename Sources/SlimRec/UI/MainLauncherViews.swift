@@ -1,6 +1,6 @@
 //
 //  MainLauncherViews.swift
-//  PrismRec
+//  SlimRec
 //
 //  Floating launcher bar, Menu Bar popover launcher, Countdown panel, and upgraded OptionsView
 //  with 6 Quality Presets, Custom Bitrate (Mbps), 13 Frame Rate tiers, and 7 Resolution tiers
@@ -24,7 +24,7 @@ struct ContentView: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            PrismGlassContainer(spacing: 8) {
+            SlimGlassContainer(spacing: 8) {
                 HStack(spacing: 4) {
                     Spacer()
 
@@ -118,7 +118,7 @@ struct ContentView: View {
                             NSApp.terminate(nil)
                         } label: {
                             SelectorView(title: "Quit".local, symbol: "xmark.circle")
-                                .foregroundStyle(Color.prismRedDark)
+                                .foregroundStyle(Color.slimRedDark)
                         }
                         .buttonStyle(.plain)
                     }
@@ -128,7 +128,7 @@ struct ContentView: View {
                 .padding(.vertical, 10)
                 .padding(.horizontal, 16)
             }
-            .prismGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .slimGlass(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .shadow(color: .black.opacity(0.22), radius: 14, y: 6)
 
             Button {
@@ -259,7 +259,7 @@ struct ContentViewNew: View {
                     NSApp.terminate(nil)
                 } label: {
                     SelectorView(title: "Quit".local, symbol: "xmark.circle")
-                        .foregroundStyle(Color.prismRedDark)
+                        .foregroundStyle(Color.slimRedDark)
                 }
                 .buttonStyle(.plain)
             }
@@ -836,7 +836,7 @@ struct QuickBitratePopover: View {
                         Button("\(mbps)M") {
                             customBitrateMbps = Double(mbps)
                         }
-                        .prismGlassButton(prominent: Int(customBitrateMbps) == mbps)
+                        .slimGlassButton(prominent: Int(customBitrateMbps) == mbps)
                         .controlSize(.mini)
                     }
                 }
@@ -924,7 +924,7 @@ struct CountdownView: View {
             .padding(.top, 96)
         }
         .frame(width: 120, height: 120)
-        .prismGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous), tint: Color.prismPurple.opacity(0.75))
+        .slimGlass(in: RoundedRectangle(cornerRadius: 20, style: .continuous), tint: Color.slimAccent.opacity(0.75))
         .onAppear {
             timer?.invalidate()
             didFinishNormally = false

@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
-if [[ -n "${PRISMREC_SDK:-}" ]]; then
-    [[ -d "$PRISMREC_SDK" ]] || { echo "Missing SDK $PRISMREC_SDK" >&2; exit 1; }
-    printf '%s\n' "$PRISMREC_SDK"
+if [[ -n "${SLIMREC_SDK:-}" ]]; then
+    [[ -d "$SLIMREC_SDK" ]] || { echo "Missing SDK $SLIMREC_SDK" >&2; exit 1; }
+    printf '%s\n' "$SLIMREC_SDK"
     exit 0
 fi
 sdk="$(xcrun --sdk macosx --show-sdk-path)"

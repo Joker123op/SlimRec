@@ -2,9 +2,9 @@ import Foundation
 import CoreMedia
 import AVFoundation
 
-#if !PRISMREC_TEST
+#if !SLIMREC_TEST
 import XCTest
-@testable import PrismRec
+@testable import SlimRec
 
 final class PolicyTests: XCTestCase {
     func testRecordingPolicies() {
@@ -41,7 +41,7 @@ enum PolicyCases {
         var slow = MovieControl()
         check(slow.stop() == nil && slow.didStart() == .stop, "stop requested during camera startup")
 
-        let suite = "PrismRecTests." + UUID().uuidString
+        let suite = "SlimRecTests." + UUID().uuidString
         guard let defaults = UserDefaults(suiteName: suite) else { check(false, "temporary defaults"); return }
         defer { defaults.removePersistentDomain(forName: suite) }
         defaults.register(defaults: ["encoder": "h264", "recordHDR": true, "withAlpha": true,

@@ -3,7 +3,7 @@ import AVFoundation
 import Foundation
 
 /// Session startup and teardown can block on USB or Continuity Camera.
-private let sessionQueue = DispatchQueue(label: "com.prismrec.camera", qos: .userInitiated)
+private let sessionQueue = DispatchQueue(label: "io.github.joker123op.slimrec.camera", qos: .userInitiated)
 
 /// One delegate per file. Keep the output and its session alive until didFinish,
 /// including when a different camera is opened while the old file is closing.

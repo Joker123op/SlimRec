@@ -1,3 +1,3 @@
-"NSCameraUsageDescription" = "允许 PrismRec 显示摄像头画中画或录制已连接的 iPhone、iPad。";
-"NSMicrophoneUsageDescription" = "允许 PrismRec 将麦克风声音录入屏幕录像或音频文件。";
-"NSScreenCaptureUsageDescription" = "允许 PrismRec 录制屏幕、所选窗口、应用或系统声音。";
+"NSCameraUsageDescription" = "允许 SlimRec 显示摄像头画中画或录制已连接的 iPhone、iPad。";
+"NSMicrophoneUsageDescription" = "允许 SlimRec 将麦克风声音录入屏幕录像或音频文件。";
+"NSScreenCaptureUsageDescription" = "允许 SlimRec 录制屏幕、所选窗口、应用或系统声音。";

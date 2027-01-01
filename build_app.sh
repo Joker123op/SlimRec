@@ -13,14 +13,14 @@ sdk="$(bash Scripts/sdk-path.sh)"
 mkdir -p build
 stage="$(mktemp -d "$root/build/.app.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
-app="$stage/PrismRec.app"
+app="$stage/SlimRec.app"
 resources="$app/Contents/Resources"
 mkdir -p "$app/Contents/MacOS" "$resources"
-echo "Building PrismRec for Apple Silicon ($config) using $sdk"
+echo "Building SlimRec for Apple Silicon ($config) using $sdk"
 sources=()
 while IFS= read -r -d '' source; do
     sources+=("$source")
-done < <(find Sources/PrismRec -type f -name '*.swift' -print0 | LC_ALL=C sort -z)
+done < <(find Sources/SlimRec -type f -name '*.swift' -print0 | LC_ALL=C sort -z)
 
 # The Swift 6 toolchain compiles this code in Swift 5 language mode.
 xcrun swiftc -swift-version 5 -target arm64-apple-macosx14.0 \
@@ -31,9 +31,9 @@ xcrun swiftc -swift-version 5 -target arm64-apple-macosx14.0 \
     -framework VideoToolbox -framework CoreAudio -framework CoreMedia -framework CoreMediaIO \
     -framework CoreVideo -framework CoreImage -framework Metal -framework IOKit -framework Carbon \
     -framework Security -framework UserNotifications -framework ServiceManagement -framework Quartz \
-    "${sources[@]}" -o "$app/Contents/MacOS/PrismRec"
+    "${sources[@]}" -o "$app/Contents/MacOS/SlimRec"
 
-plutil -lint Resources/Info.plist Resources/PrismRec.entitlements Resources/*.lproj/*.strings
+plutil -lint Resources/Info.plist Resources/SlimRec.entitlements Resources/*.lproj/*.strings
 cp -X Resources/Info.plist "$app/Contents/"
 cp -X LICENSE NOTICE.md "$resources/"
 for lang in en zh-Hans zh-Hant; do
@@ -52,7 +52,7 @@ done
 iconutil -c icns "$icons" -o "$resources/AppIcon.icns"
 
 identity="${CODE_SIGN_IDENTITY:--}"
-signing=(--force --sign "$identity" --entitlements Resources/PrismRec.entitlements)
+signing=(--force --sign "$identity" --entitlements Resources/SlimRec.entitlements)
 if [[ "$identity" != '-' ]]; then
     signing+=(--options runtime --timestamp)
 fi
@@ -60,9 +60,9 @@ codesign "${signing[@]}" "$app"
 codesign --verify --strict --verbose=2 "$app"
 
 # Retain a previous working build until its replacement passes verification.
-target="$root/build/PrismRec.app"
+target="$root/build/SlimRec.app"
 if [[ -e "$target" ]]; then
-    [[ -f "$target/Contents/MacOS/PrismRec" && ! -L "$target" ]] || {
+    [[ -f "$target/Contents/MacOS/SlimRec" && ! -L "$target" ]] || {
         echo "Refusing to replace an unrelated path at $target" >&2
         exit 1
     }

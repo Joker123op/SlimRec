@@ -5,25 +5,25 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>PrismRec</string>
+	<string>SlimRec</string>
 	<key>CFBundleExecutable</key>
-	<string>PrismRec</string>
+	<string>SlimRec</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIconName</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.prismrec.app</string>
+	<string>io.github.joker123op.slimrec</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>PrismRec</string>
+	<string>SlimRec</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.7.4</string>
+	<string>2.7.5</string>
 	<key>CFBundleVersion</key>
-	<string>274</string>
+	<string>275</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSApplicationCategoryType</key>
@@ -33,13 +33,13 @@
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>PrismRec by Joker123op · Based on QuickRecorder by lihaoyun6 and contributors · GNU AGPL v3</string>
+	<string>SlimRec by Joker123op · Based on QuickRecorder by lihaoyun6 and contributors · GNU AGPL v3</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>PrismRec needs microphone access to record your voice alongside screen or system audio.</string>
+	<string>SlimRec needs microphone access to record your voice alongside screen or system audio.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>PrismRec needs camera access to display camera overlay or record connected iOS/iPadOS devices.</string>
+	<string>SlimRec needs camera access to display camera overlay or record connected iOS/iPadOS devices.</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>PrismRec needs screen recording permission to capture your screen, windows, applications, or system audio.</string>
+	<string>SlimRec needs screen recording permission to capture your screen, windows, applications, or system audio.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

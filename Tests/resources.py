@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Check the source and localized resources before building PrismRec."""
+"""Check the source and localized resources before building SlimRec."""
 import collections
 import json
 import plistlib
 from pathlib import Path
 import re
+import struct
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "Resources"
-SRC = ROOT / "Sources" / "PrismRec"
+SRC = ROOT / "Sources" / "SlimRec"
 LANGUAGES = ("en", "zh-Hans", "zh-Hant")
 
 
@@ -30,9 +32,37 @@ class ResourceTests(unittest.TestCase):
         for field, name in [("CFBundleShortVersionString", "version"), ("CFBundleVersion", "build"),
                             ("CFBundleIdentifier", "bundleIdentifier")]:
             self.assertIn(f'let {name} = "{app[field]}"', code)
-        self.assertTrue((RES / "AppIcon.png").read_bytes().startswith(b"\x89PNG"))
         self.assertIn("GNU AFFERO GENERAL PUBLIC LICENSE", (ROOT / "LICENSE").read_text())
         self.assertIn(app["CFBundleShortVersionString"], (ROOT / "NOTICE.md").read_text())
+
+    def test_identity(self):
+        app = plistlib.loads((RES / "Info.plist").read_bytes())
+        name = app["CFBundleName"]
+        self.assertEqual(name, "SlimRec")
+        self.assertEqual(app["CFBundleDisplayName"], name)
+        self.assertEqual(app["CFBundleExecutable"], name)
+        self.assertEqual(app["CFBundleIdentifier"], "io.github.joker123op.slimrec")
+        self.assertIn(f'let appName = "{name}"', (SRC / "Core/Version.swift").read_text())
+        for lang in LANGUAGES:
+            strings = table(lang)
+            for key in ("About SlimRec", "Quit SlimRec", "SlimRec Settings"):
+                self.assertIn(name, strings[key], (lang, key))
+            self.assertIn("QuickRecorder", strings["SlimRec About Description"])
+            for text in table(lang, "InfoPlist").values():
+                self.assertIn(name, text, lang)
+
+    def test_icon_assets(self):
+        app = plistlib.loads((RES / "Info.plist").read_bytes())
+        self.assertEqual(app["CFBundleIconName"], app["CFBundleIconFile"])
+        icon = RES / app["CFBundleIconName"]
+        header = icon.with_suffix(".png").read_bytes()[:26]
+        self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(header[12:16], b"IHDR")
+        self.assertEqual(struct.unpack(">IIBB", header[16:26]), (1024, 1024, 8, 6))
+        vector = ET.parse(icon.with_suffix(".svg")).getroot()
+        self.assertEqual(vector.get("viewBox"), "0 0 1024 1024")
+        self.assertEqual({node.get("fill").upper() for node in vector.iter() if node.get("fill")},
+                         {"#000000", "#FFFFFF"})
 
     def test_strings(self):
         en = table("en")

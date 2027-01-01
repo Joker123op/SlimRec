@@ -4,20 +4,20 @@ set -euo pipefail
 cd "$(dirname "$0")"
 root="$(pwd -P)"
 bash ./build_app.sh release
-app="$root/build/PrismRec.app"
+app="$root/build/SlimRec.app"
 codesign --verify --strict "$app"
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid app version" >&2; exit 1; }
-output="$root/build/PrismRec-$version-arm64.dmg"
+output="$root/build/SlimRec-$version-arm64.dmg"
 stage="$(mktemp -d "$root/build/.image.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/volume"
-ditto --norsrc --noextattr "$app" "$stage/volume/PrismRec.app"
-codesign --verify --strict "$stage/volume/PrismRec.app"
+ditto --norsrc --noextattr "$app" "$stage/volume/SlimRec.app"
+codesign --verify --strict "$stage/volume/SlimRec.app"
 cp -X LICENSE NOTICE.md "$stage/volume/"
 ln -s /Applications "$stage/volume/Applications"
-image="$stage/PrismRec.dmg"
-hdiutil create -quiet -format UDZO -fs HFS+ -volname "PrismRec $version" -srcfolder "$stage/volume" "$image"
+image="$stage/SlimRec.dmg"
+hdiutil create -quiet -format UDZO -fs HFS+ -volname "SlimRec $version" -srcfolder "$stage/volume" "$image"
 for attempt in 1 2 3; do
     if hdiutil verify "$image"; then
         mv -f "$image" "$output"

@@ -17,7 +17,7 @@ def script(path, source):
 
 class PackagingTests(unittest.TestCase):
     def run_image(self, failures, fail_creation=False):
-        with tempfile.TemporaryDirectory(prefix="PrismRec-package-") as folder:
+        with tempfile.TemporaryDirectory(prefix="SlimRec-package-") as folder:
             work = Path(folder)
             tools = work / "bin"
             tools.mkdir()
@@ -26,8 +26,8 @@ class PackagingTests(unittest.TestCase):
             for name in ["LICENSE", "NOTICE.md", "package_dmg.sh", "Resources/Info.plist"]:
                 shutil.copyfile(PROJECT / name, work / name)
             script(work / "build_app.sh", """
-mkdir -p build/PrismRec.app/Contents
-cp Resources/Info.plist build/PrismRec.app/Contents/
+mkdir -p build/SlimRec.app/Contents
+cp Resources/Info.plist build/SlimRec.app/Contents/
 """)
             script(tools / "codesign", "exit 0")
             script(tools / "sleep", "exit 0")
@@ -65,14 +65,14 @@ esac
         self.run_image(0, fail_creation=True)
 
     def test_ignored_files(self):
-        with tempfile.TemporaryDirectory(prefix="PrismRec-ignore-") as folder:
+        with tempfile.TemporaryDirectory(prefix="SlimRec-ignore-") as folder:
             work = Path(folder)
             shutil.copyfile(PROJECT / ".gitignore", work / ".gitignore")
             subprocess.run(["git", "init", "-q"], cwd=work, check=True)
             ignored = ["Resources/signing/example.cnf", "example.pem", "example.p12", "local.command",
-                       ".DS_Store", "build/PrismRec.app/Contents/MacOS/PrismRec", ".env", ".build/cache"]
-            kept = ["LICENSE", "NOTICE.md", "Resources/AppIcon.png", "Resources/PrismRec.entitlements",
-                    "Sources/PrismRec/Engine/SCContext.swift", "build_app.sh"]
+                       ".DS_Store", "build/SlimRec.app/Contents/MacOS/SlimRec", ".env", ".build/cache"]
+            kept = ["LICENSE", "NOTICE.md", "Resources/AppIcon.png", "Resources/SlimRec.entitlements",
+                    "Sources/SlimRec/Engine/SCContext.swift", "build_app.sh"]
             for name in ignored + kept:
                 with self.subTest(name=name):
                     status = subprocess.run(

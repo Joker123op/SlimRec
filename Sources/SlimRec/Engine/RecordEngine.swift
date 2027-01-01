@@ -1,6 +1,6 @@
 //
 //  RecordEngine.swift
-//  PrismRec
+//  SlimRec
 //
 //  ScreenCaptureKit configuration and serialized media writing.
 
@@ -393,7 +393,7 @@ extension AppDelegate {
             RecordingTelemetry.shared.currentSegmentIndex = 1
             StatusBarController.shared.updateForCurrentState()
             if self.preventSleep {
-                SleepPreventer.shared.preventSleep(reason: "PrismRec screen recording in progress")
+                SleepPreventer.shared.preventSleep(reason: "SlimRec screen recording in progress")
             }
         }
     }
@@ -449,7 +449,7 @@ extension AppDelegate {
         let outputPath = SCContext.uniqueOutputFilePath(basePath: "\(basePath)\(partSuffix)", ext: ext)
         let writer = try AVAssetWriter(outputURL: outputPath.url, fileType: effectiveFormat.avFileType)
         func setupError() -> Error {
-            writer.error ?? NSError(domain: "PrismRec.Writer", code: 1,
+            writer.error ?? NSError(domain: "SlimRec.Writer", code: 1,
                                     userInfo: [NSLocalizedDescriptionKey: "Failed to Record".local])
         }
 
@@ -524,7 +524,7 @@ extension AppDelegate {
             }
         }
 
-        print("[PrismRec] Segment \(segmentIndex) | \(conf.width)×\(conf.height) @ \(frameRate == 0 ? "Native" : "\(frameRate)")fps | \(effectiveEncoder.displayName) | fMP4=\(plan.fragment) | \(String(format: "%.1f", Double(targetBitrate) / 1_000_000.0)) Mbps")
+        print("[SlimRec] Segment \(segmentIndex) | \(conf.width)×\(conf.height) @ \(frameRate == 0 ? "Native" : "\(frameRate)")fps | \(effectiveEncoder.displayName) | fMP4=\(plan.fragment) | \(String(format: "%.1f", Double(targetBitrate) / 1_000_000.0)) Mbps")
 
         guard writer.canApply(outputSettings: videoSettings, forMediaType: .video) else { throw setupError() }
         let vwInput = AVAssetWriterInput(mediaType: .video, outputSettings: videoSettings)

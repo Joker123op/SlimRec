@@ -1,6 +1,6 @@
 //
 //  StatusBarController.swift
-//  PrismRec
+//  SlimRec
 //
 //  Native AppKit NSStatusItem controller fully adapted for macOS 26/27 Liquid Glass menu bar:
 //  - Explicitly updates statusItem.length when switching idle <-> recording
@@ -90,10 +90,10 @@ final class StatusBarRecordingView: NSView {
     private func setupUI() {
         wantsLayer = true
 
-        // Main purple/amber recording pill
+        // Recording and paused timer backgrounds
         pillView.wantsLayer = true
         pillView.layer?.cornerRadius = 5
-        pillView.layer?.backgroundColor = NSColor(Color.prismPurple).cgColor
+        pillView.layer?.backgroundColor = NSColor(Color.slimAccent).cgColor
         addSubview(pillView)
 
         configureSymbolButton(stopButton, symbol: "stop.circle.fill", tint: .systemRed, tooltip: "Stop Recording".local)
@@ -197,7 +197,7 @@ final class StatusBarRecordingView: NSView {
 
         pillView.layer?.backgroundColor = isPaused
             ? NSColor.systemOrange.withAlphaComponent(0.92).cgColor
-            : NSColor(Color.prismPurple).cgColor
+            : NSColor(Color.slimAccent).cgColor
 
         let pauseSym = isPaused ? "play.circle.fill" : "pause.circle.fill"
         let config = NSImage.SymbolConfiguration(pointSize: 13.5, weight: .semibold)
@@ -209,11 +209,11 @@ final class StatusBarRecordingView: NSView {
         if !isMini && streamType != .systemaudio {
             if streamType == .idevice {
                 cameraButton.layer?.backgroundColor = deviceWindow.isVisible
-                    ? NSColor(Color.prismBlue).cgColor
+                    ? NSColor(Color.slimBlue).cgColor
                     : NSColor.systemGray.withAlphaComponent(0.75).cgColor
             } else {
                 cameraButton.layer?.backgroundColor = isCameraRunning
-                    ? NSColor(Color.prismGreen).cgColor
+                    ? NSColor(Color.slimGreen).cgColor
                     : NSColor.systemGray.withAlphaComponent(0.75).cgColor
             }
         }
@@ -286,6 +286,50 @@ final class StatusBarRecordingView: NSView {
 @MainActor
 final class StatusBarController: NSObject {
     static let shared = StatusBarController()
+
+    // Use the camera silhouette without the Dock tile. AppKit supplies the
+    // foreground colour for light, dark and highlighted menu bars.
+    static let idleIcon: NSImage = {
+        let image = NSImage(size: NSSize(width: 18, height: 16), flipped: true) { bounds in
+            guard let context = NSGraphicsContext.current?.cgContext else { return false }
+            context.saveGState()
+            defer { context.restoreGState() }
+
+            // Keep these paths in the same 1024-point coordinates as AppIcon.svg.
+            let scale = bounds.width / 570
+            context.translateBy(x: bounds.midX, y: bounds.midY)
+            context.scaleBy(x: scale, y: scale)
+            context.translateBy(x: -512, y: -512)
+            context.setFillColor(CGColor(gray: 0, alpha: 1))
+            let body = CGRect(x: 227, y: 335, width: 411, height: 354)
+            context.saveGState()
+            context.addPath(CGPath(roundedRect: body, cornerWidth: 82, cornerHeight: 82, transform: nil))
+            context.clip()
+            context.addRect(body)
+            context.move(to: CGPoint(x: 357, y: 322))
+            context.addLine(to: CGPoint(x: 403, y: 322))
+            context.addLine(to: CGPoint(x: 193, y: 637))
+            context.addLine(to: CGPoint(x: 147, y: 637))
+            context.closePath()
+            context.fillPath(using: .evenOdd)
+            context.restoreGState()
+
+            context.move(to: CGPoint(x: 675, y: 458))
+            context.addQuadCurve(to: CGPoint(x: 692, y: 426), control: CGPoint(x: 675, y: 438))
+            context.addLine(to: CGPoint(x: 767, y: 375))
+            context.addQuadCurve(to: CGPoint(x: 797, y: 392), control: CGPoint(x: 797, y: 355))
+            context.addLine(to: CGPoint(x: 797, y: 632))
+            context.addQuadCurve(to: CGPoint(x: 767, y: 649), control: CGPoint(x: 797, y: 669))
+            context.addLine(to: CGPoint(x: 692, y: 598))
+            context.addQuadCurve(to: CGPoint(x: 675, y: 566), control: CGPoint(x: 675, y: 586))
+            context.closePath()
+            context.fillPath()
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = SlimRecMeta.appName
+        return image
+    }()
 
     private var statusItem: NSStatusItem!
     private var recordingView: StatusBarRecordingView?
@@ -391,12 +435,9 @@ final class StatusBarController: NSObject {
 
             button.subviews.forEach { $0.removeFromSuperview() }
             statusItem.length = NSStatusItem.squareLength
-            let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
-            let icon = NSImage(systemSymbolName: "record.circle", accessibilityDescription: "PrismRec")?.withSymbolConfiguration(config)
-            icon?.isTemplate = true
-            button.image = icon
+            button.image = Self.idleIcon
             button.title = ""
-            button.toolTip = "PrismRec"
+            button.toolTip = SlimRecMeta.appName
             button.target = self
             button.action = #selector(handleIdleClick(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -473,7 +514,7 @@ final class StatusBarController: NSObject {
         menu.addItem(makeMenuItem("Record System Audio".local, action: #selector(menuQuickRecordAudio)))
         menu.addItem(.separator())
         menu.addItem(makeMenuItem("Preferences…".local, action: #selector(menuOpenSettings)))
-        menu.addItem(makeMenuItem("Quit PrismRec".local, action: #selector(menuQuit)))
+        menu.addItem(makeMenuItem("Quit SlimRec".local, action: #selector(menuQuit)))
         NSMenu.popUpContextMenu(menu, with: NSApp.currentEvent!, for: view)
     }
 
@@ -762,7 +803,7 @@ struct RecordingTelemetryPopoverView: View {
                         Label(telemetry.isZoomActive ? "Zoomed".local : "Zoom".local, systemImage: "plus.magnifyingglass")
                             .frame(maxWidth: .infinity)
                     }
-                    .prismGlassButton(prominent: telemetry.isZoomActive)
+                    .slimGlassButton(prominent: telemetry.isZoomActive)
 
                     Button {
                         SCContext.requestSnapshot()
@@ -771,7 +812,7 @@ struct RecordingTelemetryPopoverView: View {
                         Label("Snapshot".local, systemImage: "camera")
                             .frame(maxWidth: .infinity)
                     }
-                    .prismGlassButton()
+                    .slimGlassButton()
                 }
             }
 
@@ -853,9 +894,9 @@ struct FloatingRecordingControllerView: View {
         .minimumScaleFactor(0.85)
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
-        .prismGlass(
+        .slimGlass(
             in: Capsule(),
-            tint: telemetry.isPaused ? Color.orange.opacity(0.65) : Color.prismPurple.opacity(0.65),
+            tint: telemetry.isPaused ? Color.orange.opacity(0.65) : Color.slimAccent.opacity(0.65),
             interactive: true
         )
         .shadow(color: .black.opacity(0.28), radius: 10, y: 4)

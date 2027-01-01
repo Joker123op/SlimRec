@@ -1,6 +1,6 @@
 //
 //  GlobalHotkeys.swift
-//  PrismRec
+//  SlimRec
 //
 //  Zero-dependency Carbon global hotkey manager + SwiftUI recorder compatible with macOS 14–27
 //
@@ -91,7 +91,7 @@ final class GlobalHotkeyManager: ObservableObject {
     private var hotKeyRefs: [HotkeyAction: EventHotKeyRef] = [:]
     private var keyDownHandlers: [HotkeyAction: @MainActor () -> Void] = [:]
     private var keyUpHandlers: [HotkeyAction: @MainActor () -> Void] = [:]
-    private let signature: OSType = 0x5052534D // 'PRSM'
+    private let signature: OSType = 0x534C494D // 'SLIM'
 
     @Published var shortcuts: [HotkeyAction: StoredShortcut] = [:]
 
@@ -149,7 +149,7 @@ final class GlobalHotkeyManager: ObservableObject {
 
     @discardableResult
     func setShortcut(_ shortcut: StoredShortcut?, for action: HotkeyAction) -> Bool {
-        // Check for duplicate binding within PrismRec itself
+        // Check for duplicate binding within SlimRec itself
         if let shortcut,
            let conflictAction = shortcuts.first(where: { $0.key != action && $0.value == shortcut })?.key {
             _ = createAlert(

@@ -1,4 +1,4 @@
-# PrismRec 2.7.4 验证指南
+# SlimRec 2.7.5 验证指南
 
 ## 可复现检查
 
@@ -9,14 +9,14 @@ python3 Tests/resources.py
 python3 Tests/packaging.py
 python3 Tests/Regression/run.py
 ./build_app.sh release
-codesign --verify --strict --verbose=2 build/PrismRec.app
+codesign --verify --strict --verbose=2 build/SlimRec.app
 ./package_dmg.sh
-hdiutil verify build/PrismRec-2.7.4-arm64.dmg
+hdiutil verify build/SlimRec-2.7.5-arm64.dmg
 ```
 
-资源检查核对版本、三种语言的字符串键和占位符、权限说明和脚本语法。打包测试在临时目录模拟镜像创建失败、校验重试和忽略规则。实际生成镜像需要 macOS 的磁盘映像服务。
+资源检查核对名称、应用标识、图标尺寸和格式、版本、三种语言的字符串键和占位符、权限说明和脚本语法。打包测试在临时目录模拟镜像创建失败、校验重试和忽略规则。实际生成镜像需要 macOS 的磁盘映像服务。
 
-媒体回归程序以 `PRISMREC_TEST` 切换入口，调用项目内的写入器和音频处理代码，输入合成帧与音频缓冲区。它不会要求录制桌面、麦克风或摄像头。部分场景会初始化 AppKit，请在已登录的图形会话中运行。默认退出后删除临时目录。保留样本时请指定一个项目目录外尚不存在的路径。
+媒体回归程序以 `SLIMREC_TEST` 切换入口，调用项目内的写入器和音频处理代码，输入合成帧与音频缓冲区。它不会要求录制桌面、麦克风或摄像头。部分场景会初始化 AppKit，请在已登录的图形会话中运行。默认退出后删除临时目录。保留样本时请指定一个项目目录外尚不存在的路径。
 
 ```sh
 python3 Tests/Regression/run.py --artifacts "$(mktemp -d)/samples"
@@ -26,7 +26,7 @@ python3 Tests/Regression/run.py --artifacts "$(mktemp -d)/samples"
 
 ## 本轮验证
 
-在 Apple Silicon、macOS 27.3.1、Swift 6.4.4 的 Swift 5 语言模式、macOS 26.5 SDK 上，独立回归程序通过 29 个场景，资源检查 5 项和打包测试 3 项均通过。macOS 14 会跳过 HDR 用例。完整 Xcode 的 XCTest 入口尚未单独验证。
+在 Apple Silicon、macOS 27.3.1、Swift 6.4.4 的 Swift 5 语言模式、macOS 26.5 SDK 上，独立回归程序通过 29 个场景，资源检查 7 项和打包测试 3 项均通过。macOS 14 会跳过 HDR 用例。完整 Xcode 的 XCTest 入口尚未单独验证。
 
 | 场景 | 核对内容 |
 | --- | --- |

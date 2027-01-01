@@ -2,17 +2,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "PrismRec",
+    name: "SlimRec",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "PrismRec", targets: ["PrismRec"])
+        .executable(name: "SlimRec", targets: ["SlimRec"])
     ],
     targets: [
         .executableTarget(
-            name: "PrismRec",
-            path: "Sources/PrismRec",
+            name: "SlimRec",
+            path: "Sources/SlimRec",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("ApplicationServices"),
@@ -37,9 +37,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "PrismRecTests",
-            dependencies: ["PrismRec"],
-            path: "Tests/PrismRecTests"
+            name: "SlimRecTests",
+            dependencies: ["SlimRec"],
+            path: "Tests/SlimRecTests"
         )
     ],
     swiftLanguageModes: [.v5]

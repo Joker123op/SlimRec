@@ -1,6 +1,6 @@
 //
 //  OverlaysAndTools.swift
-//  PrismRec
+//  SlimRec
 //
 //  Camera & iDevice Overlayers, Mouse Pointer Highlight, Screen Magnifier,
 //  Floating Post-Recording Preview, and Native Passthrough Video Trimmer
@@ -179,7 +179,7 @@ struct SwiftCameraView: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .prismGlass(in: Capsule(), tint: .black.opacity(0.35))
+                .slimGlass(in: Capsule(), tint: .black.opacity(0.35))
                 .padding(.bottom, 10)
                 .transition(.opacity)
             }
@@ -488,7 +488,7 @@ struct PreviewView: View {
                 }
             }
             .padding(8)
-            .prismGlass(in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .slimGlass(in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .onDrag {
                 NSItemProvider(contentsOf: filePath.url) ?? NSItemProvider()
             }

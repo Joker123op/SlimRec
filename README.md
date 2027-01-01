@@ -1,42 +1,53 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="104" height="104" alt="PrismRec 应用图标">
+  <img src="Resources/AppIcon.png" width="104" height="104" alt="SlimRec 应用图标">
 </p>
 
-<h1 align="center">PrismRec · 棱镜录屏</h1>
+<h1 align="center">SlimRec</h1>
 
 <p align="center">
-  为 Apple Silicon Mac 打造的开源录屏工具<br>
-  macOS 14 及以上 · 简体中文 / 繁體中文 / English · AGPL v3
+  在 Mac 上录制屏幕、窗口和系统声音，支持麦克风分轨与摄像头画中画<br>
+  Apple Silicon · macOS 14 及以上 · 简体中文 / 繁體中文 / English · AGPL v3
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/Joker123op/PrismRec/releases/download/v2.7.4/PrismRec-2.7.4-arm64.dmg">下载 v2.7.4 安装包（DMG）</a></strong>
- 　·　<a href="https://github.com/Joker123op/PrismRec/releases/tag/v2.7.4">版本说明与校验文件</a>
+  <strong><a href="https://github.com/Joker123op/SlimRec/releases/download/v2.7.5/SlimRec-2.7.5-arm64.dmg">下载 v2.7.5 安装包（DMG）</a></strong>
+ 　·　<a href="https://github.com/Joker123op/SlimRec/releases/tag/v2.7.5">版本说明与校验文件</a>
  　·　<a href="CHANGELOG.md">更新日志</a>
- 　·　<a href="https://github.com/Joker123op/PrismRec/issues">反馈问题</a>
+ 　·　<a href="https://github.com/Joker123op/SlimRec/issues">反馈问题</a>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/launcher-dark.png">
-  <img src="docs/images/launcher-light.png" alt="棱镜录屏悬浮启动栏，从左到右为系统声音、全屏、区域、应用、窗口、移动设备和偏好设置">
+  <img src="docs/images/launcher-light.png" alt="SlimRec 悬浮启动栏，从左到右为系统声音、全屏、区域、应用、窗口、移动设备和偏好设置">
 </picture>
 
 录一段操作教程时，可以只保留演示窗口，让观众看清鼠标点在哪里、你按了哪些快捷键。需要后期剪辑时，可以把麦克风和系统声音分轨保存，再单独留一份摄像头视频。只想发个简短的操作步骤，也可以录完直接修剪，拖到聊天窗口。
 
-PrismRec 基于 [QuickRecorder](https://github.com/lihaoyun6/QuickRecorder) 二次开发，使用 Swift、AppKit、SwiftUI 和 ScreenCaptureKit。录制文件保存在你选择的目录，无需注册账号。
+SlimRec 基于 [QuickRecorder](https://github.com/lihaoyun6/QuickRecorder) 二次开发，使用 Swift、AppKit、SwiftUI 和 ScreenCaptureKit。录制文件保存在你选择的目录，无需注册账号。
 
-> **下载前请注意**　这份 DMG 适用于 Apple 芯片 Mac，不支持 Intel Mac。应用使用临时签名（ad-hoc），未经 Apple 公证。macOS 可能会阻止首次打开。请核对下载来源，参阅 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)，也可选择[从源码构建](#从源码构建)。
+## 从 PrismRec 升级
+
+SlimRec 2.7.5 延续 PrismRec 的录制功能，换用了黑底白色摄像机图标。点菜单栏里的摄像机即可选择录制目标。需要暂停或停止时，使用录制过程中出现的计时条。
+
+新旧应用可以并存。SlimRec 使用独立的应用标识，首次打开请按提示授权，重新确认保存目录、应用屏蔽列表、声音来源和快捷键。旧版设置和已有录像不会自动搬移。建议先退出旧版，避免两个应用争用同一组快捷键。[下载旧版 PrismRec 2.7.4](https://github.com/Joker123op/SlimRec/releases/tag/v2.7.4)。
+
+> **安装提示**　新版 DMG 适用于 Apple 芯片 Mac，不支持 Intel Mac。应用使用临时签名（ad-hoc），未经 Apple 公证。macOS 可能会阻止首次打开。请核对下载来源，参阅 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)，也可选择[从源码构建](#从源码构建)。
 
 ## 第一次录制
 
-1. **安装**　打开 [PrismRec-2.7.4-arm64.dmg](https://github.com/Joker123op/PrismRec/releases/download/v2.7.4/PrismRec-2.7.4-arm64.dmg)，把 PrismRec 拖入「应用程序」，再从那里启动。
+1. **安装**　打开 [SlimRec-2.7.5-arm64.dmg](https://github.com/Joker123op/SlimRec/releases/download/v2.7.5/SlimRec-2.7.5-arm64.dmg)，把 SlimRec 拖入「应用程序」，再从那里启动。
 2. **选好保存位置**　在「偏好设置 → 音频与输出」选择目录。首次使用默认保存到桌面。录长视频前先看一下「画质与码率」中的体积估算。
 3. **选范围和声音**　从启动栏选「录制窗口内容」或「录制屏幕区域」。只录操作画面时可关闭声音。要边演示边讲解，勾选麦克风并确认输入设备。
 4. **试录十秒**　按系统提示授权，点击红色录制按钮。停止后从右下角预览回放，检查文字、声音和需要隐藏的内容，再开始正式录制。
 
 ## 选对录制范围
 
-左键点菜单栏的录制图标，可以打开下方的快捷面板。右键则能直接开始录制当前屏幕、选择区域或录制系统声音。
+左键点击菜单栏里的摄像机，打开下面的快捷面板。右键可直接开始录制当前屏幕、选择区域或录制系统声音。
+
+<p align="center">
+  <img src="docs/images/idle-light.png" width="52" alt="浅色菜单栏中的 SlimRec 摄像机图标">
+  <img src="docs/images/idle-dark.png" width="52" alt="深色菜单栏中的 SlimRec 摄像机图标">
+</p>
 
 <p align="center">
   <img src="docs/images/menu.png" alt="菜单栏快捷面板，提供六种录制方式、偏好设置和退出入口" width="488">
@@ -186,13 +197,13 @@ PrismRec 基于 [QuickRecorder](https://github.com/lihaoyun6/QuickRecorder) 二�
 
 </details>
 
-截图来自独立运行的 PrismRec 界面。使用示例设置、空设备列表和演示素材，部分设备控件因此显示为灰色。录制状态中的数字仅演示界面布局。点击图片可查看大图。
+截图来自独立运行的 SlimRec 界面。使用示例设置、空设备列表和静音演示素材，部分设备控件因此显示为灰色。录制状态中的数字仅演示界面布局。点击图片可查看大图。
 
 ## 常见问题
 
 **为什么只录系统声音也会提示录屏权限？**
 
-PrismRec 通过 ScreenCaptureKit 取得系统声音。请在 macOS「系统设置 → 隐私与安全性」中检查录屏与系统音频权限。麦克风、摄像头和按键显示所需的权限见 [隐私说明](PRIVACY.md)。
+SlimRec 通过 ScreenCaptureKit 取得系统声音。请在 macOS「系统设置 → 隐私与安全性」中检查录屏与系统音频权限。麦克风、摄像头和按键显示所需的权限见 [隐私说明](PRIVACY.md)。
 
 **为什么选了某种音频格式，视频里却是 AAC？**
 
@@ -200,10 +211,10 @@ PrismRec 通过 ScreenCaptureKit 取得系统声音。请在 macOS「系统设�
 
 **如何核对下载的安装包？**
 
-下载同一版本的 [SHA256SUMS.txt](https://github.com/Joker123op/PrismRec/releases/download/v2.7.4/SHA256SUMS.txt)。在 DMG 所在目录执行以下命令，将结果与校验文件中同名条目比对。
+下载同一版本的 [SHA256SUMS.txt](https://github.com/Joker123op/SlimRec/releases/download/v2.7.5/SHA256SUMS.txt)。在 DMG 所在目录执行以下命令，将结果与校验文件中同名条目比对。
 
 ```sh
-shasum -a 256 PrismRec-2.7.4-arm64.dmg
+shasum -a 256 SlimRec-2.7.5-arm64.dmg
 ```
 
 ## 从源码构建
@@ -211,13 +222,13 @@ shasum -a 256 PrismRec-2.7.4-arm64.dmg
 开发环境需要 Apple Silicon Mac、Swift 6 工具链和 macOS 26 或更新的 SDK。部署目标为 macOS 14。可使用 Xcode 或包含所需 SDK 的 Command Line Tools。应用构建无需下载第三方 Swift 包。
 
 ```sh
-git clone --branch v2.7.4 --depth 1 https://github.com/Joker123op/PrismRec.git
-cd PrismRec
+git clone --branch v2.7.5 --depth 1 https://github.com/Joker123op/SlimRec.git
+cd SlimRec
 ./build_app.sh release
-open build/PrismRec.app
+open build/SlimRec.app
 ```
 
-调试构建使用 `./build_app.sh debug`。若安装多个 SDK，可以通过 `PRISMREC_SDK` 指定完整 SDK 路径。运行 `./package_dmg.sh` 会重新构建应用、验证签名并生成 `build/PrismRec-2.7.4-arm64.dmg`。
+调试构建使用 `./build_app.sh debug`。若安装多个 SDK，可以通过 `SLIMREC_SDK` 指定完整 SDK 路径。运行 `./package_dmg.sh` 会重新构建应用、验证签名并生成 `build/SlimRec-2.7.5-arm64.dmg`。
 
 默认使用本机临时签名。已配置签名身份的开发者可设置 `CODE_SIGN_IDENTITY`。脚本不会安装证书、更改系统信任设置或执行公证。相关流程见 [Apple 公证文档](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)。
 
@@ -226,12 +237,14 @@ open build/PrismRec.app
 <details>
 <summary>Quick start in English</summary>
 
-PrismRec records a display, a region, selected windows, apps, system audio, or a connected iPhone or iPad. Download the [Apple Silicon build](https://github.com/Joker123op/PrismRec/releases/tag/v2.7.4) for macOS 14 or later, or use the build commands above. This build is ad-hoc signed and has not been notarized by Apple.
+SlimRec is the new name for PrismRec. The new app uses its own preferences and permissions. Check the output folder, blocklist and shortcuts before recording.
 
-Open **Preferences → Audio & Output** to choose a destination. Select a capture target and make a short test recording. Click the menu bar timer for live statistics and recording controls. The interface follows the language set for PrismRec in macOS.
+SlimRec records a display, a region, selected windows, apps, system audio, or a connected iPhone or iPad. Download the [Apple Silicon build](https://github.com/Joker123op/SlimRec/releases/tag/v2.7.5) for macOS 14 or later, or use the build commands above. This build is ad-hoc signed and has not been notarized by Apple.
+
+Open **Preferences → Audio & Output** to choose a destination. Select a capture target and make a short test recording. Click the menu bar timer for live statistics and recording controls. The interface follows the language set for SlimRec in macOS.
 
 </details>
 
 ## 来源与许可
 
-PrismRec 由 [Joker123op](https://github.com/Joker123op) 基于 lihaoyun6 和其他贡献者的 [QuickRecorder](https://github.com/lihaoyun6/QuickRecorder) 修改。项目采用 [GNU Affero General Public License 第 3 版](LICENSE)，按现状提供，不附带担保。上游实现、图标来源和其他致谢见 [NOTICE.md](NOTICE.md)。
+SlimRec 由 [Joker123op](https://github.com/Joker123op) 基于 lihaoyun6 和其他贡献者的 [QuickRecorder](https://github.com/lihaoyun6/QuickRecorder) 修改。项目采用 [GNU Affero General Public License 第 3 版](LICENSE)，按现状提供，不附带担保。上游实现、新图标和其他致谢见 [NOTICE.md](NOTICE.md)。

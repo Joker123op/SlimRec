@@ -1,8 +1,8 @@
-# 参与 PrismRec
+# 参与 SlimRec
 
 ## 报告问题
 
-在 [Issues](https://github.com/Joker123op/PrismRec/issues) 中写明应用版本、macOS 版本、芯片型号、录制方式、编码器、是否暂停或分段，以及预期与实际结果。声音问题请补充采样率和混音方式。尽量用色块、静音或自制短片复现，避免上传真实桌面或私人录音。
+在 [Issues](https://github.com/Joker123op/SlimRec/issues) 中写明应用版本、macOS 版本、芯片型号、录制方式、编码器、是否暂停或分段，以及预期与实际结果。声音问题请补充采样率和混音方式。尽量用色块、静音或自制短片复现，避免上传真实桌面或私人录音。
 
 ## 提交修改
 

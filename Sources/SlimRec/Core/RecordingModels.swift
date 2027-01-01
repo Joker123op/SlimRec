@@ -1,6 +1,6 @@
 //
 //  RecordingModels.swift
-//  PrismRec
+//  SlimRec
 //
 //  Enhanced fork of QuickRecorder — full macOS 27 adaptation & pro quality controls
 //
