@@ -525,7 +525,7 @@ struct VideoQualitySettingsTab: View {
                         selection: $bitrateMode,
                         options: [
                             (.auto, "Auto".local),
-                            (.custom, "Custom".local)
+                            (.custom, "Custom Bitrate".local)
                         ]
                     )
 

@@ -24,7 +24,7 @@ let cursorRippleView = CursorRippleView(frame: NSRect(x: 0, y: 0, width: 80, hei
 let screenMagnifier = NSWindow(contentRect: NSRect(x: -402, y: -402, width: 402, height: 348), styleMask: [.borderless], backing: .buffered, defer: false)
 let camWindow = NSPanel(contentRect: NSRect(x: 200, y: 200, width: 220, height: 220), styleMask: [.fullSizeContentView, .resizable, .nonactivatingPanel], backing: .buffered, defer: false)
 let deviceWindow = NSWindow(contentRect: NSRect(x: 200, y: 200, width: 300, height: 500), styleMask: [.fullSizeContentView, .resizable], backing: .buffered, defer: false)
-let controlPanel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 240, height: 36), styleMask: [.fullSizeContentView, .nonactivatingPanel, .borderless], backing: .buffered, defer: false)
+let controlPanel = NSPanel(contentRect: NSRect(origin: .zero, size: FloatingRecordingControllerView.panelSize), styleMask: [.fullSizeContentView, .nonactivatingPanel, .borderless], backing: .buffered, defer: false)
 let countdownPanel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 120, height: 120), styleMask: [.fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
 let previewWindow = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 268, height: 162), styleMask: [.fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
 

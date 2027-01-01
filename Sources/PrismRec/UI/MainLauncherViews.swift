@@ -815,7 +815,7 @@ struct QuickBitratePopover: View {
                 Spacer()
                 Picker("", selection: $bitrateMode) {
                     Text("Auto".local).tag(BitrateMode.auto)
-                    Text("Custom".local).tag(BitrateMode.custom)
+                    Text("Custom Bitrate".local).tag(BitrateMode.custom)
                 }
                 .labelsHidden()
                 .pickerStyle(.segmented)

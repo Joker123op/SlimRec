@@ -48,6 +48,12 @@ class ResourceTests(unittest.TestCase):
                 tokens = r"%(?:\d+\$)?(?:\.\d+)?(?:@|[dfiu])"
                 self.assertEqual(re.findall(tokens, en[key]), re.findall(tokens, localized[key]), (lang, key))
 
+    def test_bitrate_labels(self):
+        for lang, term in [("zh-Hans", "码率"), ("zh-Hant", "位元率")]:
+            strings = table(lang)
+            self.assertNotEqual(strings["Custom Bitrate"], strings["Custom"], lang)
+            self.assertIn(term, strings["Custom Bitrate"], lang)
+
     def test_permission_descriptions(self):
         info = plistlib.loads((RES / "Info.plist").read_bytes())
         keys = {key for key in info if key.endswith("UsageDescription")}

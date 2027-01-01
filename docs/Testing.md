@@ -26,7 +26,7 @@ python3 Tests/Regression/run.py --artifacts "$(mktemp -d)/samples"
 
 ## 本轮验证
 
-在 Apple Silicon、macOS 27.3.1、Swift 6.4.4 的 Swift 5 语言模式、macOS 26.5 SDK 上，独立回归程序通过 29 个场景，资源检查 4 项和打包测试 3 项均通过。macOS 14 会跳过 HDR 用例。完整 Xcode 的 XCTest 入口尚未单独验证。
+在 Apple Silicon、macOS 27.3.1、Swift 6.4.4 的 Swift 5 语言模式、macOS 26.5 SDK 上，独立回归程序通过 29 个场景，资源检查 5 项和打包测试 3 项均通过。macOS 14 会跳过 HDR 用例。完整 Xcode 的 XCTest 入口尚未单独验证。
 
 | 场景 | 核对内容 |
 | --- | --- |

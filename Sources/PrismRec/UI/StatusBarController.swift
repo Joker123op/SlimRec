@@ -642,8 +642,8 @@ final class StatusBarController: NSObject {
 
     func showFloatingControlPanel() {
         guard let screen = SCContext.getScreenWithMouse() else { return }
-        let width: CGFloat = 240
-        let height: CGFloat = 36
+        let width = FloatingRecordingControllerView.panelSize.width
+        let height = FloatingRecordingControllerView.panelSize.height
         let x = (screen.frame.width - width) / 2 + screen.frame.minX
         let y = screen.visibleFrame.maxY - height - 10
         controlPanel.contentView = NSHostingView(rootView: FloatingRecordingControllerView())
@@ -789,6 +789,8 @@ struct RecordingTelemetryPopoverView: View {
 // MARK: - Floating Non-Activating Recording Controller (Fullscreen Fallback)
 
 struct FloatingRecordingControllerView: View {
+    // Reserve space for HH:MM:SS, three-digit FPS, file size and the zoom button.
+    nonisolated static let panelSize = NSSize(width: 340, height: 36)
     @ObservedObject private var telemetry = RecordingTelemetry.shared
 
     var body: some View {
@@ -847,6 +849,8 @@ struct FloatingRecordingControllerView: View {
                 .help("Reset Zoom Focus".local)
             }
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.85)
         .padding(.horizontal, 14)
         .padding(.vertical, 6)
         .prismGlass(
