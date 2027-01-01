@@ -2,6 +2,6 @@
 enum SlimRecMeta {
     static let appName = "SlimRec"
     static let bundleIdentifier = "io.github.joker123op.slimrec"
-    static let version = "2.7.5"
-    static let build = "275"
+    static let version = "2.7.6"
+    static let build = "276"
 }

@@ -93,7 +93,8 @@ class ResourceTests(unittest.TestCase):
             self.assertTrue(all(strings.values()))
 
     def test_shell_syntax(self):
-        for file in ("build_app.sh", "package_dmg.sh", "Scripts/sdk-path.sh"):
+        for file in ("build_app.sh", "package_dmg.sh", "Scripts/sdk-path.sh",
+                     "Scripts/release-signing.sh", "Scripts/check-update.sh", "一键签名打包.command"):
             subprocess.run(["/bin/bash", "-n", str(ROOT / file)], check=True)
 
 

@@ -10,6 +10,7 @@
 *.provisionprofile
 *.keychain*
 *.command
+!/一键签名打包.command
 .env
 .env.*
 

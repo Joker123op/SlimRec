@@ -4,13 +4,20 @@ set -euo pipefail
 cd "$(dirname "$0")"
 root="$(pwd -P)"
 config="${1:-release}"
+out="$root/build"
 case "$config" in
     release) flags=(-O -whole-module-optimization) ;;
+    distribution)
+        flags=(-O -whole-module-optimization)
+        out="$root/build/distribution"
+        source "$root/Scripts/release-signing.sh"
+        slimrec_check_identity
+        ;;
     debug) flags=(-Onone -g) ;;
-    *) echo 'Usage: ./build_app.sh [release|debug]' >&2; exit 2 ;;
+    *) echo 'Usage: ./build_app.sh [release|debug|distribution]' >&2; exit 2 ;;
 esac
 sdk="$(bash Scripts/sdk-path.sh)"
-mkdir -p build
+mkdir -p "$out"
 stage="$(mktemp -d "$root/build/.app.XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 app="$stage/SlimRec.app"
@@ -51,16 +58,23 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$icons" -o "$resources/AppIcon.icns"
 
-identity="${CODE_SIGN_IDENTITY:--}"
-signing=(--force --sign "$identity" --entitlements Resources/SlimRec.entitlements)
-if [[ "$identity" != '-' ]]; then
-    signing+=(--options runtime --timestamp)
+if [[ "$config" == distribution ]]; then
+    slimrec_sign_bundle "$app"
+    slimrec_verify_distribution "$app"
+else
+    identity="${CODE_SIGN_IDENTITY:--}"
+    signing=(--force --sign "$identity" --entitlements Resources/SlimRec.entitlements)
+    if [[ "$identity" != '-' ]]; then
+        signing+=(--options runtime --timestamp)
+    else
+        echo "Local ad-hoc build. Do not distribute it as a SlimRec update." >&2
+    fi
+    codesign "${signing[@]}" "$app"
+    codesign --verify --strict --verbose=2 "$app"
 fi
-codesign "${signing[@]}" "$app"
-codesign --verify --strict --verbose=2 "$app"
 
 # Retain a previous working build until its replacement passes verification.
-target="$root/build/SlimRec.app"
+target="$out/SlimRec.app"
 if [[ -e "$target" ]]; then
     [[ -f "$target/Contents/MacOS/SlimRec" && ! -L "$target" ]] || {
         echo "Refusing to replace an unrelated path at $target" >&2
